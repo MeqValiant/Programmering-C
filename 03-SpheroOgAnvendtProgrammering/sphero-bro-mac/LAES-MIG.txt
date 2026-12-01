@@ -1,0 +1,53 @@
+Sphero-broen: Processing <-> bro <-> Sphero BOLT
+=================================================
+
+Broen forbinder til robotten via Bluetooth og venter på Processing
+på 127.0.0.1, port 5000. Mappen SpheroSensorTest er en Processing-sketch,
+der viser sensordata og kan styre robotten med piletasterne.
+
+Windows
+-------
+Brug sphero-bro.exe. Der skal ikke installeres noget.
+1. Tænd Bluetooth, og luk Sphero Edu-appen.
+2. Væk robotten (sæt den på opladeren, og tag den af igen).
+3. Dobbeltklik på sphero-bro.exe, og skriv robottens navn (fx SB-1234).
+   Første gang kan Windows vise "Windows beskyttede din pc".
+   Klik "Flere oplysninger" og derefter "Kør alligevel".
+4. Vent, til vinduet skriver "Waiting for Processing on 127.0.0.1 5000".
+5. Kør Processing-sketchen.
+6. Luk vinduet med broen, når I er færdige.
+
+Mac
+---
+Brug sphero_bridge_sensors.py. Det kræver Python 3 (python.org)
+og to biblioteker. Første gang skrives i Terminal:
+       pip3 install spherov2 bleak
+Hver gang:
+1. Tænd Bluetooth, og væk robotten.
+2. Åbn Terminal i mappen med filen, og skriv:
+       python3 sphero_bridge_sensors.py SB-1234
+   Første gang spørger macOS, om Terminal må bruge Bluetooth. Svar ja.
+3. Vent på "Waiting for Processing on 127.0.0.1 5000", og kør sketchen.
+4. Stop broen med Ctrl+C.
+
+Gode råd
+--------
+- Kør kun én bro ad gangen. En ekstra bro stopper med "Port 5000 er optaget".
+- Start broen før Processing-sketchen.
+- Broen søger i op til et halvt minut, så I kan nå at vække robotten.
+- "Forbindelsen til robotten blev afbrudt": oplad eller væk robotten, og start broen igen.
+- Bliver broen ved med at skrive "Kunne ikke forbinde": slå Bluetooth fra og til,
+  sæt robotten på opladeren et øjeblik, og start broen igen.
+
+Kommandoer fra Processing til broen (én linje pr. kommando)
+-----------------------------------------------------------
+ROLL,retning,fart,varighed   retning 0-359, fart 0-255, varighed 0-10 sekunder
+STOP                         stopper robotten
+TEST_COLLISION               broen svarer med COLLISION (til test uden robot i bevægelse)
+
+Beskeder fra broen til Processing
+---------------------------------
+SENSOR,ax,ay,az,pitch,roll,yaw,x,y   10 gange i sekundet
+COLLISION                            robotten har stødt ind i noget
+FREEFALL                             robotten er i frit fald
+ERROR,tekst                          en kommando kunne ikke udføres
